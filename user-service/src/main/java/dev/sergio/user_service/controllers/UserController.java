@@ -7,13 +7,19 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import com.tuempresa.proyecto.api.PingApi;
 
 
 @RestController
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements PingApi{
 
     private final UserServicesI userServicesI;
+
+    @Override
+    public ResponseEntity<String> ping() {
+        return ResponseEntity.ok("pong");
+    }
 
     @PostMapping("/login")
     public ResponseEntity<User> login(@RequestBody LoginRequest request){

@@ -46,6 +46,20 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <!-- Anotaciones OpenAPI / Swagger para el código generado -->
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>2.2.28</version>
+        </dependency>
+
+        <!-- Soporte de campos nullable generado por OpenAPI Generator -->
+        <dependency>
+            <groupId>org.openapitools</groupId>
+            <artifactId>jackson-databind-nullable</artifactId>
+            <version>0.2.6</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -73,6 +87,39 @@
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.openapitools</groupId>
+                <artifactId>openapi-generator-maven-plugin</artifactId>
+                <!-- Reemplaza por la última versión estable disponible -->
+                <version>7.10.0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <!-- Ruta a tu archivo OpenAPI (YAML o JSON) -->
+                            <inputSpec>${project.basedir}/src/main/resources/openapi.yaml</inputSpec>
+
+                            <!-- Generador a usar (ej. spring, java, jaxrs-spec) -->
+                            <generatorName>spring</generatorName>
+
+                            <!-- Paquetes donde se generará el código -->
+                            <apiPackage>com.tuempresa.proyecto.api</apiPackage>
+                            <modelPackage>com.tuempresa.proyecto.model</modelPackage>
+                            <invokerPackage>com.tuempresa.proyecto.invoker</invokerPackage>
+
+                            <configOptions>
+                                <!-- Opciones típicas para Spring Boot 3+ -->
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <interfaceOnly>true</interfaceOnly>
+                                <dateLibrary>java8</dateLibrary>
+                            </configOptions>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

@@ -1,0 +1,150 @@
+openapi: 3.0.3
+info:
+  title: User Service API
+  description: API para gestión de usuarios (login, registro y comprobación de existencia).
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Servidor local
+
+paths:
+  /ping:
+    get:
+      operationId: ping
+      summary: Endpoint de prueba
+      tags:
+        - User
+      responses:
+        '200':
+          description: Respuesta OK
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: pong
+  /login:
+    post:
+      operationId: login
+      summary: Iniciar sesión
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Inicio de sesión correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Email o contraseña vacíos / inválidos
+        '401':
+          description: Credenciales incorrectas
+
+  /register:
+    post:
+      operationId: register
+      summary: Registrar un nuevo usuario
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: Usuario creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Faltan campos obligatorios
+
+  /existUser/{email}:
+    get:
+      operationId: existUser
+      summary: Comprobar si un usuario existe por email
+      tags:
+        - User
+      parameters:
+        - name: email
+          in: path
+          required: true
+          description: Email del usuario a comprobar
+          schema:
+            type: string
+            format: email
+      responses:
+        '200':
+          description: Devuelve true si existe, false si no
+          content:
+            application/json:
+              schema:
+                type: boolean
+
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: sergio@example.com
+        password:
+          type: string
+          format: password
+          example: secreto123
+
+    RegisterRequest:
+      type: object
+      required:
+        - email
+        - username
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          example: sergio@example.com
+        username:
+          type: string
+          minLength: 1
+          example: sergio
+        password:
+          type: string
+          format: password
+          minLength: 1
+          example: secreto123
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        email:
+          type: string
+          format: email
+          example: sergio@example.com
+        username:
+          type: string
+          example: sergio
+        password:
+          type: string
+          format: password
+          example: secreto123
